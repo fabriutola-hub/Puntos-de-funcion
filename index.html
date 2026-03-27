@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Puntos de Funcion IFPUG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-art" aria-hidden="true">
+    <span class="shape shape-yellow"></span>
+    <span class="shape shape-coral"></span>
+    <span class="shape shape-blue"></span>
+    <span class="stamp stamp-a"></span>
+    <span class="stamp stamp-b"></span>
+  </div>
+
+  <div class="page-shell">
+    <header class="hero-panel" aria-label="Presentacion de la herramienta">
+      <div class="hero-copy">
+        <p class="eyebrow">Metodo IFPUG</p>
+        <h1>Calculadora de puntos de funcion.</h1>
+        <p class="hero-lead">
+          Construye una medicion funcional y facil de leer para contexto academico o profesional.
+        </p>
+
+        <div class="hero-tags" aria-label="Indicadores del metodo">
+          <span class="hero-tag">UFP por matriz de pesos</span>
+          <span class="hero-tag">14 factores GSC en vivo</span>
+          <span class="hero-tag">AFP actualizado al instante</span>
+        </div>
+
+        <div class="hero-bottom">
+          <div class="formula-hero">
+            <span class="micro-label">Formula activa</span>
+            <p id="heroFormula">AFP = 0 x 0.65 = 0.00</p>
+          </div>
+          <button id="newMeasurementBtn" class="btn btn-primary" type="button">Nueva medicion</button>
+        </div>
+      </div>
+
+      <div class="hero-scoreboard">
+        <article class="hero-score-main">
+          <span class="micro-label">Adjusted Function Points</span>
+          <strong id="heroAfpValue">0.00</strong>
+          <p>Lectura principal del analisis funcional ajustado.</p>
+        </article>
+
+        <div class="hero-score-grid" aria-label="Resumen rapido">
+          <article class="score-tile score-ufp">
+            <span>UFP</span>
+            <strong id="heroUfpValue">0</strong>
+            <small>Base funcional</small>
+          </article>
+          <article class="score-tile score-vaf">
+            <span>VAF</span>
+            <strong id="heroVafValue">0.65</strong>
+            <small>Factor activo</small>
+          </article>
+          <article class="score-tile score-tdi">
+            <span>TDI</span>
+            <strong id="heroTdiValue">0</strong>
+            <small>Influencia total</small>
+          </article>
+        </div>
+      </div>
+    </header>
+
+    <section class="card control-ribbon" aria-labelledby="accionesMedicion">
+      <div class="ribbon-head">
+        <div class="ribbon-copy">
+          <span class="section-kicker">Control deck</span>
+          <h2 id="accionesMedicion">Gestion de mediciones</h2>
+          <p>Nombrar, cargar, guardar, exportar y limpiar sin salir de la misma escena de trabajo.</p>
+        </div>
+        <div class="ribbon-badge">workflow vivo</div>
+      </div>
+
+      <div class="control-grid">
+        <div class="field field-wide">
+          <label for="measurementName">Nombre de la medicion</label>
+          <input id="measurementName" type="text" placeholder="Ej.: Sistema de ventas web">
+        </div>
+
+        <div class="field">
+          <label for="savedMeasurementsSelect">Mediciones guardadas</label>
+          <select id="savedMeasurementsSelect" aria-label="Mediciones guardadas"></select>
+        </div>
+
+        <button id="loadMeasurementBtn" class="btn btn-secondary" type="button">Cargar</button>
+        <button id="saveMeasurementBtn" class="btn btn-accent" type="button">Guardar</button>
+        <button id="exportJsonBtn" class="btn btn-secondary" type="button">Exportar JSON</button>
+        <button id="loadExampleBtn" class="btn btn-secondary" type="button">Cargar ejemplo</button>
+        <button id="clearAllBtn" class="btn btn-ghost" type="button">Limpiar todo</button>
+      </div>
+
+      <div class="status-block">
+        <div id="nameError" class="field-error" aria-live="polite"></div>
+        <div id="statusMessage" class="status-line" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <main class="main-layout">
+      <div class="analysis-stack">
+        <section class="card section-card ufp-card" aria-labelledby="ufpSectionTitle">
+          <div class="section-header">
+            <div class="section-title">
+              <span class="badge">
+                UFP
+                <span class="tooltip" tabindex="0" data-tooltip="Los Puntos de Funcion No Ajustados salen de ponderar funciones transaccionales y de datos por complejidad.">?</span>
+              </span>
+              <span class="section-kicker">Matriz funcional</span>
+              <h2 id="ufpSectionTitle">Puntos de Funcion No Ajustados</h2>
+              <p>Una tabla con mejor densidad, mas contraste y acciones visibles para construir el puntaje base del sistema.</p>
+            </div>
+            <button id="addRowBtn" class="btn btn-primary" type="button">Agregar fila</button>
+          </div>
+
+          <div class="table-shell">
+            <table aria-describedby="ufpSectionTitle">
+              <thead>
+                <tr>
+                  <th>Tipo</th>
+                  <th>Descripcion breve</th>
+                  <th>Complejidad</th>
+                  <th>Puntos</th>
+                  <th>Accion</th>
+                </tr>
+              </thead>
+              <tbody id="ufpTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="ufp-footer">
+            <div class="formula-inline">
+              <span>Regla</span>
+              <strong>UFP = suma de pesos por funcion</strong>
+            </div>
+            <div class="formula-inline formula-inline-highlight">
+              <span>Total actual</span>
+              <strong id="ufpInlineTotal">0 UFP</strong>
+            </div>
+          </div>
+
+          <div id="subtotalsGrid" class="subtotals-grid" aria-label="Subtotales por tipo de funcion"></div>
+        </section>
+
+        <section class="card section-card vaf-card" aria-labelledby="vafSectionTitle">
+          <div class="section-header">
+            <div class="section-title">
+              <span class="badge">
+                VAF
+                <span class="tooltip" tabindex="0" data-tooltip="El Value Adjustment Factor ajusta los UFP a partir de 14 caracteristicas generales del sistema.">?</span>
+              </span>
+              <span class="section-kicker">Capa de ajuste</span>
+              <h2 id="vafSectionTitle">Factor de Ajuste</h2>
+              <p>Modulos compactos y numerados para evaluar influencia tecnica, operativa y funcional con mas claridad.</p>
+            </div>
+            <div class="formula-chip">
+              <span>Formula</span>
+              <strong>VAF = 0.65 + (TDI x 0.01)</strong>
+            </div>
+          </div>
+
+          <div id="gscContainer" class="vaf-grid"></div>
+        </section>
+      </div>
+
+      <aside class="insight-rail" aria-label="Resultados principales">
+        <section class="card results-card">
+          <div class="results-head">
+            <span class="section-kicker">Lectura del analisis</span>
+            <h2>Panel de resultados</h2>
+            <p>El resultado ajustado al frente y los indicadores de soporte organizados para lectura rapida.</p>
+          </div>
+
+          <div class="results-composition">
+            <article class="metric metric-primary">
+              <div class="metric-primary-copy">
+                <span class="metric-label">
+                  Resultado ajustado
+                  <span class="tooltip results-tooltip" tabindex="0" data-tooltip="Adjusted Function Points: este es el resultado principal del analisis IFPUG.">?</span>
+                </span>
+                <small>Puntos de Funcion Ajustados</small>
+              </div>
+              <strong id="afpValue">0.00</strong>
+            </article>
+
+            <div class="results-support" aria-label="Indicadores secundarios">
+              <article class="metric metric-secondary metric-ufp">
+                <span class="metric-label">
+                  Base funcional
+                  <span class="tooltip results-tooltip" tabindex="0" data-tooltip="Puntos de Funcion No Ajustados: suma base de las funciones ponderadas.">?</span>
+                </span>
+                <strong id="ufpValue">0</strong>
+                <small>Total sin ajuste</small>
+              </article>
+
+              <article class="metric metric-secondary metric-tdi">
+                <span class="metric-label">
+                  Influencia total
+                  <span class="tooltip results-tooltip" tabindex="0" data-tooltip="Total Degree of Influence: suma de los 14 grados de influencia del sistema.">?</span>
+                </span>
+                <strong id="tdiValue">0</strong>
+                <small>Impacto acumulado</small>
+              </article>
+
+              <article class="metric metric-secondary metric-vaf">
+                <span class="metric-label">
+                  Factor activo
+                  <span class="tooltip results-tooltip" tabindex="0" data-tooltip="Value Adjustment Factor: factor multiplicador derivado del TDI.">?</span>
+                </span>
+                <strong id="vafValue">0.65</strong>
+                <small id="vafExactLabel">Valor exacto del factor</small>
+              </article>
+            </div>
+          </div>
+
+          <div class="results-formula">
+            <strong>Trazo del calculo</strong>
+            <p id="formulaSummary">AFP = 0 x 0.65 = 0.00</p>
+          </div>
+        </section>
+
+        <section class="card storage-card">
+          <div class="storage-head">
+            <span class="section-kicker">Archivo local</span>
+            <h2>Mediciones guardadas</h2>
+            <p>Versiones almacenadas en el navegador para retomar el analisis sin volver a empezar.</p>
+          </div>
+          <div id="savedMeasurementsList" class="storage-list"></div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
